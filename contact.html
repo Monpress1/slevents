@@ -57,7 +57,20 @@
       <div class="f2"><label>Type of event<select name="t" required><option value="">Select</option><option>Wedding</option><option>Birthday</option><option>Anniversary</option><option>Corporate Event</option><option>Consultation</option><option>Other</option></select></label><label>Event date<input name="d" type="date"></label></div>
       <label>Event location / venue<input name="l" required placeholder="Venue, city or state"></label>
       <label>Expected number of guests<input name="g" type="number" min="1" inputmode="numeric" required placeholder="e.g. 250"></label>
-      <fieldset><legend>Estimated budget</legend><div class="chips"><label><input type="radio" name="b" value="500000" required><span>₦500k</span></label><label><input type="radio" name="b" value="1000000"><span>₦1m</span></label><label><input type="radio" name="b" value="2000000"><span>₦2m</span></label><label><input type="radio" name="b" value="3000000"><span>₦3m</span></label><label><input type="radio" name="b" value="custom"><span>Custom</span></label></div><input id="bc" name="bc" type="number" min="1" inputmode="numeric" placeholder="Enter your budget in ₦" hidden style="margin-top:.8rem"></fieldset>
+
+      <label>Estimated budget
+        <select name="b" required>
+          <option value="">Select</option>
+          <option value="2000000">₦2m</option>
+          <option value="3000000">₦3m</option>
+          <option value="5000000">₦5m</option>
+          <option value="10000000">₦10m</option>
+          <option value="15000000">₦15m</option>
+          <option value="20000000">₦20m</option>
+          <option value="50000000">₦50m</option>
+        </select>
+      </label>
+
       <fieldset><legend>Services needed (optional)</legend><div class="chips"><label><input type="checkbox" name="s" value="Event Planning & Management"><span>Event Planning & Management</span></label><label><input type="checkbox" name="s" value="Event Coordination"><span>Event Coordination</span></label><label><input type="checkbox" name="s" value="Wedding Planning"><span>Wedding Planning</span></label><label><input type="checkbox" name="s" value="Birthday & Anniversary"><span>Birthday & Anniversary</span></label><label><input type="checkbox" name="s" value="Corporate Event"><span>Corporate Event</span></label><label><input type="checkbox" name="s" value="Guest Management"><span>Guest Management</span></label><label><input type="checkbox" name="s" value="Ushers & Protocol"><span>Ushers & Protocol</span></label><label><input type="checkbox" name="s" value="Vendor Management"><span>Vendor Management</span></label><label><input type="checkbox" name="s" value="Consultation"><span>Consultation</span></label></div></fieldset>
       <label>Additional details<textarea name="m" placeholder="Theme, colours, special requests..."></textarea></label>
       <button class="btn fill" type="submit">Send on WhatsApp</button>
