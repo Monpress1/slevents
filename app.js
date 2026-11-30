@@ -7,7 +7,7 @@ const page=document.body.dataset.p;
 $('#yr').textContent=new Date().getFullYear();
 $$('nav a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===page));
 // animated headline
-const ht=$('#ht');if(ht)ht.innerHTML=ht.textContent.split(' ').map((w,i)=>`<span style="animation-delay:${.5+i*.12}s">${w}&nbsp;</span>`).join('');
+const ht=$('#ht');if(ht)ht.innerHTML=ht.textContent.split(' ').map((w,i)=>`<span style="animation-delay:${.5+i*.12}s">${w} </span>`).join('');
 // reveal + counters
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
 const co=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const el=x.target,n=+el.dataset.n;let c=0;const t=setInterval(()=>{c+=Math.ceil(n/50);if(c>=n){c=n;clearInterval(t)}el.textContent=c+(n>=100?'+':'')},30);co.unobserve(el)}}));
@@ -26,9 +26,11 @@ addEventListener('scroll',()=>{$('#hd').classList.toggle('sc',scrollY>40);
   $('#pg').style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%';
   if(hc&&scrollY<innerHeight){hc.style.transform=`translateY(${scrollY*.25}px)`;hc.style.opacity=Math.max(0,1-scrollY/innerHeight*1.3)}},{passive:true});
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
-// home: showcase
+// home: showcase — choose eight different images on each page load
 const sh=$('#sh');
-if(sh){const SH=[['h4.jpg','Cultural weddings'],['h5.jpg','Elegant details'],['h6.jpg','Guest experience'],['h7.jpg','Ceremony moments'],['h8.jpg','Celebrations'],['h9.jpg','Styled to perfection']];
+if(sh){const pool=[['h4.jpg','Cultural weddings'],['h5.jpg','Elegant details'],['h6.jpg','Guest experience'],['h7.jpg','Ceremony moments'],['h8.jpg','Celebrations'],['h9.jpg','Styled to perfection'],...Array.from({length:8},(_,i)=>['h'+(24+i)+'.jpg','A glimpse of our work'])];
+for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+const SH=pool.slice(0,8);
 const cap=$('#cap'),dots=$('#dots'),ims=[];let shi=0,shT;
 SH.forEach((s,i)=>{const im=new Image();im.src=s[0];im.alt=s[1]+' by SLEVENTS (SL Events Global)';if(!i)im.className='on';im.loading=i?'lazy':'eager';sh.insertBefore(im,sh.firstChild);ims.push(im);const d=document.createElement('i');d.onclick=()=>show(i);dots.appendChild(d)});
 function show(i){if(i===shi)return;const o=ims[shi];o.classList.remove('on');o.classList.add('prev');setTimeout(()=>o.classList.remove('prev'),1200);shi=i;ims[i].classList.add('on');mark();clearInterval(shT);shT=setInterval(()=>show((shi+1)%SH.length),4500)}
